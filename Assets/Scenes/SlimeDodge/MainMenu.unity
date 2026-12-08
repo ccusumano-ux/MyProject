@@ -775,8 +775,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ee370cdee2ec944390c74f3bed3b874, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GoogleSheetsAPI
-  googleSheetURL: https://round-cell-4d63.carcatpsl.workers.dev/
-  cloudflareWorkerURL: https://round-cell-4d63.carcatpsl.workers.dev/
+  siteUrl: https://carloscusumano.com
+  gameSlug: slime-dodge
   requestTimeout: 10
 --- !u!114 &613390753
 MonoBehaviour:

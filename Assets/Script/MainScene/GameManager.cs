@@ -28,6 +28,7 @@ public class GameManager : MonoBehaviour
         if (playerLife != null)
             playerLife.onDeath.AddListener(HandlePlayerDeath);
 
+        highScoreManager?.BeginRun();
         UpdateUI();
     }
 
@@ -37,8 +38,8 @@ public class GameManager : MonoBehaviour
         if (playerLife.currentLives <= 0) return;
 
         elapsedTime += Time.deltaTime;
-        float currentPPS = basePPS + elapsedTime * incrementFactor;
-        currentScore += currentPPS * Time.deltaTime;
+
+        currentScore = basePPS * elapsedTime + 0.5f * incrementFactor * elapsedTime * elapsedTime;
 
         UpdateUI();
     }
@@ -70,7 +71,7 @@ public class GameManager : MonoBehaviour
             }
             else
             {
-                highScoreManager.ShowPanel(finalScore);
+                highScoreManager.ShowPanel(finalScore, elapsedTime);
             }
         }
 

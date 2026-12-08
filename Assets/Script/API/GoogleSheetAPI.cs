@@ -1,94 +1,108 @@
-﻿using UnityEngine;
-using UnityEngine.Networking;
+﻿using System;
 using System.Collections;
-using System;
+using System.Text;
+using UnityEngine;
+using UnityEngine.Networking;
 
+// Legacy type and callback names preserve existing Unity scene references.
 public class GoogleSheetsAPI : MonoBehaviour
 {
-    [Header("Main Google Apps Script URL")]
-    [Tooltip("The original Apps Script web app endpoint (your Google Apps Script URL).")]
-    public string googleSheetURL = "https://script.google.com/macros/s/AKfycbw288A9L3PuzMZ9pYOf8XszjiHfNgy6Ph9boNj0obyVFsxhbM_obaIesssHDGlnt-lf/exec";
-
-    [Header("Cloudflare Worker Proxy URL")]
-    [Tooltip("Proxy through Cloudflare Worker to handle CORS.")]
-    public string cloudflareWorkerURL = "https://round-cell-4d63.carcatpsl.workers.dev/";
-
-    [Header("Timeout (seconds)")]
+    [Tooltip("Site origin, e.g. https://your-site.example")]
+    public string siteUrl = "";
+    public string gameSlug = "slime-dodge";
     public float requestTimeout = 10f;
 
-    public Action<string> onGetLeaderboard; // JSON string of leaderboard data
-    public Action<bool> onPostResult;       // success/fail callback
+    public Action<string> onGetLeaderboard;
+    public Action<bool> onPostResult;
+    public string LastSubmissionStatus { get; private set; }
+    public string LastSubmissionError { get; private set; }
+    public bool RunReady => !string.IsNullOrEmpty(runId);
+    private string runId;
 
-    // --------------------------
-    // GET Leaderboard
-    // --------------------------
-    public void GetLeaderboard()
+    public void GetLeaderboard() => StartCoroutine(FetchLeaderboard());
+    public void BeginRun() => StartCoroutine(OpenRun());
+    public void PostScore(string playerName, int score, float durationSeconds) =>
+        StartCoroutine(SubmitRun(playerName, score, durationSeconds));
+
+    private string Endpoint(string route) => siteUrl.TrimEnd('/') + "/api/" + route;
+
+    private IEnumerator FetchLeaderboard()
     {
-        StartCoroutine(GetRequest());
-    }
-
-    private IEnumerator GetRequest()
-    {
-        string url = $"{cloudflareWorkerURL}?url={UnityWebRequest.EscapeURL(googleSheetURL)}";
-        Debug.Log("🌐 Sending GET request → " + url);
-
-        UnityWebRequest www = UnityWebRequest.Get(url);
-        www.timeout = Mathf.RoundToInt(requestTimeout);
-        yield return www.SendWebRequest();
-
-        if (www.result == UnityWebRequest.Result.Success)
+        if (string.IsNullOrWhiteSpace(siteUrl))
         {
-            Debug.Log("✅ GET success! Received data:\n" + www.downloadHandler.text);
-            onGetLeaderboard?.Invoke(www.downloadHandler.text);
-        }
-        else
-        {
-            Debug.LogError("❌ GET leaderboard failed: " + www.error);
             onGetLeaderboard?.Invoke(null);
+            yield break;
         }
+        using var request = UnityWebRequest.Get(Endpoint("leaderboard?limit=5&game=" + UnityWebRequest.EscapeURL(gameSlug)));
+        request.timeout = Mathf.CeilToInt(requestTimeout);
+        yield return request.SendWebRequest();
+        onGetLeaderboard?.Invoke(request.result == UnityWebRequest.Result.Success ? request.downloadHandler.text : null);
     }
 
-    // --------------------------
-    // POST New Score
-    // --------------------------
-    public void PostScore(string playerName, int score)
+    private IEnumerator OpenRun()
     {
-        StartCoroutine(PostRequest(playerName, score));
+        runId = null;
+        if (string.IsNullOrWhiteSpace(siteUrl))
+            yield break;
+
+        using var request = MakePost("runs", JsonUtility.ToJson(new RunStart { game = gameSlug }));
+        yield return request.SendWebRequest();
+
+        if (request.result == UnityWebRequest.Result.Success)
+            runId = ReadResponse<RunToken>(request)?.runId;
     }
 
-    private IEnumerator PostRequest(string playerName, int score)
+    private IEnumerator SubmitRun(string playerName, int score, float durationSeconds)
     {
-        ScoreData data = new ScoreData { name = playerName, score = score };
-        string json = JsonUtility.ToJson(data);
-
-        string url = $"{cloudflareWorkerURL}?url={UnityWebRequest.EscapeURL(googleSheetURL)}";
-        Debug.Log($"📤 Sending POST request to {url} with data: {json}");
-
-        UnityWebRequest www = new UnityWebRequest(url, "POST");
-        byte[] bodyRaw = System.Text.Encoding.UTF8.GetBytes(json);
-        www.uploadHandler = new UploadHandlerRaw(bodyRaw);
-        www.downloadHandler = new DownloadHandlerBuffer();
-        www.SetRequestHeader("Content-Type", "application/json");
-
-        www.timeout = Mathf.RoundToInt(requestTimeout);
-        yield return www.SendWebRequest();
-
-        if (www.result == UnityWebRequest.Result.Success)
+        LastSubmissionError = null;
+        LastSubmissionStatus = null;
+        if (!RunReady)
         {
-            Debug.Log("✅ POST success! Response: " + www.downloadHandler.text);
-            onPostResult?.Invoke(true);
+            LastSubmissionError = "A score token is unavailable for this run.";
+            onPostResult?.Invoke(false);
+            yield break;
+        }
+        var payload = new Submission
+        {
+            name = playerName,
+            score = score,
+            durationSeconds = durationSeconds,
+            runId = runId
+        };
+        using var request = MakePost("scores?game=" + UnityWebRequest.EscapeURL(gameSlug), JsonUtility.ToJson(payload));
+        yield return request.SendWebRequest();
+        bool success = request.result == UnityWebRequest.Result.Success;
+        if (success)
+        {
+            LastSubmissionStatus = ReadResponse<SubmissionResponse>(request)?.status;
+            success = !string.IsNullOrEmpty(LastSubmissionStatus);
         }
         else
-        {
-            Debug.LogError("❌ POST score failed: " + www.error);
-            onPostResult?.Invoke(false);
-        }
+            LastSubmissionError = request.responseCode > 0
+                ? ReadResponse<SubmissionResponse>(request)?.error ?? request.error
+                : request.error;
+        onPostResult?.Invoke(success);
     }
 
-    [Serializable]
-    public class ScoreData
+    private static T ReadResponse<T>(UnityWebRequest request) where T : class
     {
-        public string name;
-        public int score;
+        try { return JsonUtility.FromJson<T>(request.downloadHandler.text); }
+        catch (ArgumentException) { return null; }
     }
+
+    private UnityWebRequest MakePost(string route, string json)
+    {
+        var request = new UnityWebRequest(Endpoint(route), "POST");
+        request.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(json));
+        request.downloadHandler = new DownloadHandlerBuffer();
+        request.SetRequestHeader("Content-Type", "application/json");
+        request.timeout = Mathf.CeilToInt(requestTimeout);
+        return request;
+    }
+
+    [Serializable] public class ScoreData { public string name; public int score; }
+    [Serializable] private class RunStart { public string game; }
+    [Serializable] private class RunToken { public string runId; }
+    [Serializable] private class Submission : ScoreData { public float durationSeconds; public string runId; }
+    [Serializable] private class SubmissionResponse { public string status; public string error; }
 }

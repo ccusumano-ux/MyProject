@@ -1,7 +1,7 @@
-﻿using UnityEngine;
-using TMPro;
-using System;
+﻿using System;
 using System.Linq;
+using TMPro;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class HighScoreManager : MonoBehaviour
@@ -10,7 +10,6 @@ public class HighScoreManager : MonoBehaviour
     public GameObject deathCanvas;
     public GameObject darkPanel;
     public GameObject boxPanel;
-
     public TextMeshProUGUI textYouDied;
     public TextMeshProUGUI textHighScore;
     public TextMeshProUGUI textPoints;
@@ -23,131 +22,131 @@ public class HighScoreManager : MonoBehaviour
     public GoogleSheetsAPI googleSheetAPI;
 
     private GoogleSheetsAPI.ScoreData[] onlineScores;
-    private int pendingScore = 0;
-    private bool isNewHighScore = false;
+    private int pendingScore;
+    private float runDuration;
+    private bool maySubmit;
+    private bool submitting;
+    private string panelMessage;
+
+    public void BeginRun() => googleSheetAPI?.BeginRun();
 
     private void Start()
     {
-        if (googleSheetAPI == null)
+        if (googleSheetAPI != null)
         {
-            Debug.LogError("HighScoreManager: GoogleSheetAPI not assigned!");
-            return;
-        }
-
-        googleSheetAPI.onGetLeaderboard += OnLeaderboardReceived;
-
-        // ✅ Use cached leaderboard if available
-        if (MainMenuLeaderboard.cachedLeaderboard != null && MainMenuLeaderboard.cachedLeaderboard.Count > 0)
-        {
-            onlineScores = MainMenuLeaderboard.cachedLeaderboard
-                            .OrderByDescending(s => s.score)
-                            .Take(5)
-                            .ToArray();
-            Debug.Log("HighScoreManager: Using cached leaderboard from MainMenuLeaderboard.");
-        }
-        else
-        {
+            googleSheetAPI.onGetLeaderboard += OnLeaderboardReceived;
+            googleSheetAPI.onPostResult += OnScoreSubmitted;
+            if (MainMenuLeaderboard.cachedLeaderboard?.Count > 0)
+                onlineScores = MainMenuLeaderboard.cachedLeaderboard.OrderByDescending(score => score.score).Take(5).ToArray();
             googleSheetAPI.GetLeaderboard();
         }
 
         if (nameInputField != null)
-            nameInputField.onSubmit.AddListener(_ => ConfirmName());
+            nameInputField.onSubmit.AddListener(ConfirmNameOnEnter);
     }
+
+    private void OnDestroy()
+    {
+        if (googleSheetAPI != null)
+        {
+            googleSheetAPI.onGetLeaderboard -= OnLeaderboardReceived;
+            googleSheetAPI.onPostResult -= OnScoreSubmitted;
+        }
+        if (nameInputField != null)
+            nameInputField.onSubmit.RemoveListener(ConfirmNameOnEnter);
+    }
+
+    private void ConfirmNameOnEnter(string _) => ConfirmName();
 
     private void OnLeaderboardReceived(string json)
     {
-        if (string.IsNullOrEmpty(json)) return;
-
+        if (string.IsNullOrEmpty(json))
+            return;
         try
         {
             onlineScores = JsonHelper.FromJson<GoogleSheetsAPI.ScoreData>(json)
-                            .Where(s => s.score > 0)
-                            .OrderByDescending(s => s.score)
-                            .Take(5)
-                            .ToArray();
-
-            // ✅ Update global cache
+                .Where(score => score.score > 0).OrderByDescending(score => score.score).Take(5).ToArray();
             MainMenuLeaderboard.cachedLeaderboard = onlineScores.ToList();
-
-            DisplayScores();
-            Debug.Log($"HighScoreManager: Leaderboard loaded with {onlineScores.Length} entries.");
+            if (panelMessage != null) DisplayScores(panelMessage);
         }
-        catch (Exception e)
+        catch (Exception error)
         {
-            Debug.LogError("HighScoreManager: Failed to parse leaderboard JSON: " + e.Message);
+            Debug.LogWarning("Could not load leaderboard: " + error.Message);
         }
     }
 
-    public void ShowPanel(int finalScore)
+    public void ShowPanel(int finalScore, float durationSeconds)
     {
-        deathCanvas.SetActive(true);
-        darkPanel.SetActive(true);
-        boxPanel.SetActive(true);
-        textYouDied.text = "YOU DIED";
-        textHighScore.text = "HIGHSCORES";
-
+        OpenPanel("YOU DIED");
         pendingScore = finalScore;
-
-        if (onlineScores == null || onlineScores.Length == 0)
-        {
-            Debug.Log("HighScoreManager: Leaderboard not ready — treating as not new high score.");
-            isNewHighScore = false;
-        }
-        else
-        {
-            int lowestScore = onlineScores.Min(s => s.score);
-            isNewHighScore = finalScore > lowestScore;
-        }
-
-        if (isNewHighScore)
-        {
-            nameEntryPanel.SetActive(true);
-            textPoints.text = "NEW HIGHSCORE!\nEnter your name:";
-        }
-        else
-        {
-            nameEntryPanel.SetActive(false);
-            DisplayScores();
-        }
+        runDuration = durationSeconds;
+        maySubmit = finalScore > 0 && googleSheetAPI != null && googleSheetAPI.RunReady;
+        nameEntryPanel.SetActive(maySubmit);
+        DisplayScores(maySubmit ? "Enter your name to submit your run." : "Run score: " + finalScore);
     }
 
     public void ConfirmName()
     {
+        if (!maySubmit || submitting)
+            return;
         string playerName = nameInputField.text.Trim();
-        if (string.IsNullOrEmpty(playerName)) playerName = "AAA";
-        if (playerName.Length > 6) playerName = playerName.Substring(0, 6);
-
-        googleSheetAPI.onPostResult += OnScoreSubmitted;
-        googleSheetAPI.PostScore(playerName, pendingScore);
-
-        nameEntryPanel.SetActive(false);
+        if (playerName.Length == 0)
+        {
+            DisplayScores("Enter a player name.");
+            return;
+        }
+        submitting = true;
+        DisplayScores("Submitting your run…");
+        googleSheetAPI.PostScore(playerName, pendingScore, runDuration);
     }
 
     private void OnScoreSubmitted(bool success)
     {
-        googleSheetAPI.GetLeaderboard();
-        googleSheetAPI.onPostResult -= OnScoreSubmitted;
-    }
-
-    private void DisplayScores()
-    {
-        textPoints.text = "";
-        if (onlineScores == null || onlineScores.Length == 0)
+        submitting = false;
+        if (!success)
         {
-            textPoints.text = "Loading leaderboard...";
+            DisplayScores(googleSheetAPI.LastSubmissionError ?? "Could not submit your score.");
             return;
         }
+        maySubmit = false;
+        nameEntryPanel.SetActive(false);
+        string status = googleSheetAPI.LastSubmissionStatus;
+        DisplayScores(status == "pending" ? "Run submitted for review." :
+            status == "hidden" ? "This run is hidden." : "Run submitted.");
+        googleSheetAPI.GetLeaderboard();
+    }
 
-        for (int i = 0; i < onlineScores.Length; i++)
-        {
-            textPoints.text += $"{i + 1}. {onlineScores[i].name} - {onlineScores[i].score}\n";
-        }
-
+    private void OpenPanel(string heading)
+    {
+        deathCanvas.SetActive(true);
+        darkPanel.SetActive(true);
+        boxPanel.SetActive(true);
+        textYouDied.text = heading;
+        textHighScore.text = "HIGHSCORES";
         buttonRetry.SetActive(true);
         buttonMenu.SetActive(true);
     }
 
-    // ✅ Button functions
+    private void DisplayScores(string message)
+{
+    panelMessage = message;
+    textPoints.text = message;
+
+    // Hide the leaderboard during name registration
+    // and score submission.
+    if (maySubmit || submitting)
+        return;
+
+    if (onlineScores == null)
+        return;
+
+    for (int i = 0; i < onlineScores.Length; i++)
+    {
+        textPoints.text +=
+            $"\n{i + 1}. {onlineScores[i].name} - {onlineScores[i].score}";
+    }
+}
+
     public void RetryGame()
     {
         Time.timeScale = 1f;
@@ -160,13 +159,11 @@ public class HighScoreManager : MonoBehaviour
         SceneManager.LoadScene("MainMenu");
     }
 
-    // Debug score for testing
     public void ForceDebugScore(int score)
     {
-        Debug.Log("HighScoreManager: Debug score forced: " + score);
-
-        pendingScore = score;
-        nameEntryPanel.SetActive(true);
-        textPoints.text = "DEBUG HIGHSCORE!\nEnter your name:";
+        OpenPanel("DEBUG RUN");
+        maySubmit = false;
+        nameEntryPanel.SetActive(false);
+        DisplayScores("Debug score: " + score);
     }
 }
