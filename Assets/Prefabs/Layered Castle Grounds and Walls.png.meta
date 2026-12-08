@@ -1,0 +1,481 @@
+fileFormatVersion: 2
+guid: 70ee6db37ab87da49ac3cab7b8d1fb63
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4337040074801030876
+    second: Layered Castle Grounds and Walls_0
+  - first:
+      213: 5357587811274532261
+    second: Layered Castle Grounds and Walls_1
+  - first:
+      213: -960048096758293236
+    second: Layered Castle Grounds and Walls_2
+  - first:
+      213: 7934589681482572936
+    second: Layered Castle Grounds and Walls_3
+  - first:
+      213: -967964041694461506
+    second: Layered Castle Grounds and Walls_4
+  - first:
+      213: -6867168444903587501
+    second: Layered Castle Grounds and Walls_5
+  - first:
+      213: -3035464815123679025
+    second: Layered Castle Grounds and Walls_6
+  - first:
+      213: 3545886391087975142
+    second: Layered Castle Grounds and Walls_7
+  - first:
+      213: -4245193514798928804
+    second: Layered Castle Grounds and Walls_8
+  - first:
+      213: 4232993163033315787
+    second: Layered Castle Grounds and Walls_9
+  - first:
+      213: 2445485246836599567
+    second: Layered Castle Grounds and Walls_10
+  - first:
+      213: 9176987758582494684
+    second: Layered Castle Grounds and Walls_11
+  - first:
+      213: -8294869193444125242
+    second: Layered Castle Grounds and Walls_12
+  - first:
+      213: 4995695705763051327
+    second: Layered Castle Grounds and Walls_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Layered Castle Grounds and Walls_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 521
+        width: 1774
+        height: 340
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 429d9d4d70dbfc3c0800000000000000
+      internalID: -4337040074801030876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Layered Castle Grounds and Walls_1
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 517
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a52bf78ab9f95a40800000000000000
+      internalID: 5357587811274532261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Layered Castle Grounds and Walls_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 1774
+        height: 230
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0d9e61b7593da2f0800000000000000
+      internalID: -960048096758293236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Layered Castle Grounds and Walls_3
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 231
+        width: 1758
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 884af3ba6435d1e60800000000000000
+      internalID: 7934589681482572936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Layered Castle Grounds and Walls_4
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 261
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb1437325d91192f0800000000000000
+      internalID: -967964041694461506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Layered Castle Grounds and Walls_5
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 259
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35100c4eeaae2b0a0800000000000000
+      internalID: -6867168444903587501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Layered Castle Grounds and Walls_6
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 251
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc83b5e45dcdfd5d0800000000000000
+      internalID: -3035464815123679025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Layered Castle Grounds and Walls_7
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 263
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6eac0b2c2e4853130800000000000000
+      internalID: 3545886391087975142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Layered Castle Grounds and Walls_8
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 257
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5c2e938dfa0615c0800000000000000
+      internalID: -4245193514798928804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Layered Castle Grounds and Walls_9
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 251
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc9024bbadc9eba30800000000000000
+      internalID: 4232993163033315787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Layered Castle Grounds and Walls_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1774
+        height: 232
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0b672110eb10f120800000000000000
+      internalID: 2445485246836599567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Layered Castle Grounds and Walls_11
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 217
+        width: 13
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd5fa62aeb53b5f70800000000000000
+      internalID: 9176987758582494684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Layered Castle Grounds and Walls_12
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 232
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c59e6aaa64b2ec80800000000000000
+      internalID: -8294869193444125242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Layered Castle Grounds and Walls_13
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 227
+        width: 23
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3773fba6c6445540800000000000000
+      internalID: 4995695705763051327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Layered Castle Grounds and Walls_0: -4337040074801030876
+      Layered Castle Grounds and Walls_1: 5357587811274532261
+      Layered Castle Grounds and Walls_10: 2445485246836599567
+      Layered Castle Grounds and Walls_11: 9176987758582494684
+      Layered Castle Grounds and Walls_12: -8294869193444125242
+      Layered Castle Grounds and Walls_13: 4995695705763051327
+      Layered Castle Grounds and Walls_2: -960048096758293236
+      Layered Castle Grounds and Walls_3: 7934589681482572936
+      Layered Castle Grounds and Walls_4: -967964041694461506
+      Layered Castle Grounds and Walls_5: -6867168444903587501
+      Layered Castle Grounds and Walls_6: -3035464815123679025
+      Layered Castle Grounds and Walls_7: 3545886391087975142
+      Layered Castle Grounds and Walls_8: -4245193514798928804
+      Layered Castle Grounds and Walls_9: 4232993163033315787
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
