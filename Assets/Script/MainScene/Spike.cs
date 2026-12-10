@@ -4,7 +4,16 @@ public class Spike : MonoBehaviour
 {
     [Header("Damage Settings")]
     public int damage = 1;                 // How much life to remove
-    public bool oneTimeDamage = true;      // Only damage once per spike per player
+    public bool oneTimeDamage = true; // Only damage once per spike per player
+    private Collider2D col;    
+    
+ private void Awake()
+    {
+        col = GetComponent<Collider2D>();
+        col.enabled = false;
+
+        Invoke(nameof(EnableDamage), activationDelay);
+    }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -23,5 +32,16 @@ public class Spike : MonoBehaviour
                 }
             }
         }
+    }
+    [Header("Activation Settings")]
+    public float activationDelay = 0.5f;
+
+    
+
+   
+
+    private void EnableDamage()
+    {
+        col.enabled = true;
     }
 }

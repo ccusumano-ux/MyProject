@@ -50,6 +50,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Spike
   damage: 1
   oneTimeDamage: 1
+  activationDelay: 1
 --- !u!61 &2831697688711093426
 BoxCollider2D:
   m_ObjectHideFlags: 0

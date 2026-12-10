@@ -1,10 +1,22 @@
 fileFormatVersion: 2
-guid: dfd8707656b8fff43bb5221146c7dc7b
+guid: 7bba6bdbae66c774ba06948f104fcb9d
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3831313183029763032
-    second: slime_bg02_0
+      213: -968501301540803579
+    second: SlimeDodge_BG_0
+  - first:
+      213: -4158823634203279722
+    second: SlimeDodge_BG_1
+  - first:
+      213: 5680809544521147123
+    second: SlimeDodge_BG_2
+  - first:
+      213: 2286938935069732272
+    second: SlimeDodge_BG_3
+  - first:
+      213: -9207906291388766290
+    second: SlimeDodge_BG_4
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -47,7 +59,7 @@ TextureImporter:
   lightmap: 0
   compressionQuality: 50
   spriteMode: 2
-  spriteExtrude: 1
+  spriteExtrude: 0
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
@@ -113,13 +125,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: slime_bg02_0
+      name: SlimeDodge_BG_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 2048
-        height: 255
+        x: 40
+        y: 1205
+        width: 816
+        height: 358
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +140,96 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8246d3e85f074dac0800000000000000
-      internalID: -3831313183029763032
+      spriteID: 50c282592313f82f0800000000000000
+      internalID: -968501301540803579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlimeDodge_BG_1
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 932
+        width: 1765
+        height: 220
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69e70d760f3e846c0800000000000000
+      internalID: -4158823634203279722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlimeDodge_BG_2
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 669
+        width: 1760
+        height: 220
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f2e4d9be2a46de40800000000000000
+      internalID: 5680809544521147123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlimeDodge_BG_3
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 329
+        width: 1776
+        height: 329
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bd67df38d6dcbf10800000000000000
+      internalID: 2286938935069732272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlimeDodge_BG_4
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 0
+        width: 1771
+        height: 282
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea720b87302f63080800000000000000
+      internalID: -9207906291388766290
       vertices: []
       indices: 
       edges: []
@@ -148,7 +248,11 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      slime_bg02_0: -3831313183029763032
+      SlimeDodge_BG_0: -968501301540803579
+      SlimeDodge_BG_1: -4158823634203279722
+      SlimeDodge_BG_2: 5680809544521147123
+      SlimeDodge_BG_3: 2286938935069732272
+      SlimeDodge_BG_4: -9207906291388766290
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
